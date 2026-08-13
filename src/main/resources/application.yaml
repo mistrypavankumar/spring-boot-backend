@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: ecommerce
+
+#  h2:
+#    console:
+#      enabled: true
+
+#  datasource:
+#    url: jdbc:h2:mem:test
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/ecomdb
+    username: postgres
+    password: root
+
+  jpa:
+    database: POSTGRESQL
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    format_sql: true
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8080  # This is default port but we can change as we like. example: 9090
+
+
+# Exposing endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: beans, health  # for all use '*'
+  endpoint:
+    health:
+      show-details: always
+    shutdown:
+      enabled: true
+
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: "My App"
+    description: "this is for testing"
+    version: 1.0.0
+  build:
+    name: "test"
+    time: true
+
+
+
+
+

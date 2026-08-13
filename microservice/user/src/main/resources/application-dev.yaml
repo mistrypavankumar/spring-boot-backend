@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: user
+
+#  h2:
+#    console:
+#      enabled: true
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/users_dev
+    username: root
+    password: root@123
+
+  jpa:
+    database: MYSQL
+    show-sql: true
+    format_sql: true
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8082

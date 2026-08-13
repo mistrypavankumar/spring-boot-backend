@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: configserver
+
+
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/mistrypavankumar/app-configuration
+          username: ${GIT_USER_NAME}
+          password: ${GIT_TOKEN}}
+          clone-on-start: true
+          default-label: main
+
+
+server:
+  port: 8888
