@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: configserver
+
+  profiles:
+    active: native
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+  cloud:
+    config:
+      server:
+        health:
+          enabled: false
+        native:
+          search-locations: file:////Users/pavankumarmistry/Developer/ecommerce/microservice/configserver/src/main/resources/config
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh,busrefresh
+
+server:
+  port: 8881

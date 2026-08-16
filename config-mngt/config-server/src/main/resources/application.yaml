@@ -2,17 +2,42 @@ spring:
   application:
     name: configserver
 
+  profiles:
+    active: native
 
   cloud:
     config:
       server:
-        git:
-          uri: https://github.com/mistrypavankumar/app-configuration
-          username: ${GIT_USER_NAME}
-          password: ${GIT_TOKEN}}
-          clone-on-start: true
-          default-label: main
+        health:
+          enabled: false
+        native:
+          search-locations: file:///Users/pavankumarmistry/Developer/ecommerce/config-mngt/config-server/src/main/resources/config
 
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+
+#  cloud:
+#    config:
+#      server:
+#        git:
+#          uri: https://github.com/mistrypavankumar/app-configuration
+#          username: ${GIT_USER_NAME}
+#          password: ${GIT_TOKEN}
+#          clone-on-start: true
+#          default-label: main
 
 server:
   port: 8888
+
+encrypt:
+  key: "1223445UUITOPEI768690"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "busrefresh"  # busrefresh

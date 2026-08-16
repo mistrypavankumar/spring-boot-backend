@@ -1,0 +1,22 @@
+#spring:
+#  application:
+#    name: configl
+
+#  config:
+#    import: optional:configserver:http://localhost:8888
+
+#  profiles:
+#    active: prod
+
+
+build:
+  id: ${BUILD_ID}
+  version: 2.2.2
+  name: "Default-Production-Build"
+  type: "Development Build"
+
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: refresh

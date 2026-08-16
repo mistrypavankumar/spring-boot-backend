@@ -6,17 +6,22 @@ spring:
     import: optional:configserver:http://localhost:8888
 
   profiles:
-    active: prod
+    active: dev
 
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh,busrefresh
 
 build:
   id: ${BUILD_ID}
   version: 2.2.2
   name: "Default-Production-Build"
   type: "Development Build"
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: refresh

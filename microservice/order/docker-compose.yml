@@ -22,8 +22,7 @@ services:
 
   phpmyadmin:
     container_name: phpmyadmin_container
-    image: phpmyadmin/phpmyadmin
-    platform: linux/arm64
+    image: phpmyadmin
     environment:
       PMA_HOST: mysql
       PMA_PORT: 3306

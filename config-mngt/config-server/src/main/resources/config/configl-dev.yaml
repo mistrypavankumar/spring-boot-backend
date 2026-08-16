@@ -1,0 +1,18 @@
+spring:
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"  # busrefresh
+
+build:
+  id: 101
+  version: 1.1.1
+  name: "Native-Production-Build22222"
+  type: "Development Build"
