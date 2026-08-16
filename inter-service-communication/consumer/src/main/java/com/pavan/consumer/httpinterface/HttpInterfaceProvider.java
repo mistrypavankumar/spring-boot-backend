@@ -1,4 +1,11 @@
 package com.pavan.consumer.httpinterface;
 
-public class HttpInterfaceProvider {
+import org.springframework.web.service.annotation.GetExchange;
+import org.springframework.web.service.annotation.HttpExchange;
+
+@HttpExchange
+public interface HttpInterfaceProvider {
+
+    @GetExchange("/instance-info")
+    String getInstanceInfo();
 }
