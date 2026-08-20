@@ -1,6 +1,7 @@
 package com.bank.app;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -11,9 +12,15 @@ import org.springframework.web.service.invoker.HttpServiceProxyFactory;
 public class WebClientConfig {
 
     @Bean
-    public AccountClient getAccountClient() {
-        WebClient webClient = WebClient.builder()
-                .baseUrl("http://localhost:8080")
+    @LoadBalanced
+    public WebClient.Builder webClientBuilder() {
+        return WebClient.builder();
+    }
+
+    @Bean
+    public AccountClient getAccountClient(@LoadBalanced WebClient.Builder webClientBuilder) {
+               WebClient webClient =  webClientBuilder
+                .baseUrl("http://app-account")
                 .build();
 
         HttpServiceProxyFactory factory = HttpServiceProxyFactory
