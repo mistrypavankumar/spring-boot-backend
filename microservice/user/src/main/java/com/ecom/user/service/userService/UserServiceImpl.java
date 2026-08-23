@@ -49,6 +49,11 @@ public class UserServiceImpl implements UserService {
     }
 
     private AddressDTO mapToAddressDTO(Address address) {
+
+        if(address == null) {
+            return null;
+        }
+
         return AddressDTO.builder()
                 .id(address.getId())
                 .state(address.getState())

@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
@@ -42,6 +43,11 @@ public class ProductServiceImpl implements ProductServer {
 
         newProduct =  productRepository.save(newProduct);
         return mapToProductResponse(newProduct);
+    }
+
+    @Override
+    public Optional<ProductResponse> getProductById(Long productId) {
+        return productRepository.findByIdAndActiveTrue(productId).map(this::mapToProductResponse);
     }
 
     @Transactional

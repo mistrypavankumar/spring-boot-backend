@@ -31,3 +31,10 @@ management:
     web:
       exposure:
         include: refresh,busrefresh
+
+
+eureka:
+  client:
+    serverUrl: http://localhost:8671/eureka/
+    register-with-eureka: true
+    fetch-registry: true

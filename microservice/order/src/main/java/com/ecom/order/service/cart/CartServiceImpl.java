@@ -1,17 +1,19 @@
 package com.ecom.order.service.cart;
 
+import com.ecom.order.clients.productService.ProductServiceClient;
+import com.ecom.order.clients.userService.UserServiceClient;
 import com.ecom.order.dto.cart.CartCreateRequest;
 import com.ecom.order.dto.cart.CartResponse;
+import com.ecom.order.dto.cart.ProductResponse;
+import com.ecom.order.dto.cart.UserResponse;
 import com.ecom.order.modal.Cart;
 import com.ecom.order.repository.CartRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import javax.swing.text.html.Option;
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -19,9 +21,28 @@ import java.util.stream.Collectors;
 public class CartServiceImpl implements CartService {
 
     private final CartRepository cartRepository;
+    private final ProductServiceClient productServiceClient;
+    private final UserServiceClient userServiceClient;
 
     @Override
     public boolean addProductToCart(Long userId, CartCreateRequest cartCreateRequest) {
+
+        // validate productId
+        ProductResponse product = productServiceClient.getProductById(cartCreateRequest.getProductId());
+
+        if(product == null){
+            return false;
+        }
+
+        if(product.getStockQuantity() < cartCreateRequest.getQuantity())
+            return false;
+
+        // validate userId
+        UserResponse user = userServiceClient.getUserById(userId);
+
+        if(user == null){
+            return false;
+        }
 
         // Now check weather product exists in cart and by the user then update cart
         Cart existingCart = cartRepository.findByUserIdAndProductId(userId, cartCreateRequest.getProductId());

@@ -34,6 +34,11 @@ public class ProductController {
         return new ResponseEntity<>(productServer.getAllProducts(), HttpStatus.OK);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<ProductResponse> getProductById(@PathVariable Long id){
+        return productServer.getProductById(id).map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Boolean> deleteProduct(@PathVariable Long id){
         boolean isDeleted = productServer.deleteProduct(id);
