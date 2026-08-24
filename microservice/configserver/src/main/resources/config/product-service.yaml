@@ -33,7 +33,7 @@ management:
     web:
       exposure:
 #        include: refresh,busrefresh,prometheus
-        include: *
+        include: "*"
 
 eureka:
   client:
