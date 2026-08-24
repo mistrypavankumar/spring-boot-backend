@@ -72,3 +72,13 @@
 2026-08-23T20:27:57.188-05:00  INFO 96142 --- [user-service] [main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8082
 2026-08-23T20:27:57.201-05:00  INFO 96142 --- [user-service] [main] com.ecom.user.UserApplication            : Started UserApplication in 2.531 seconds (process running for 2.733)
 2026-08-23T20:32:57.020-05:00  INFO 96142 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-23T20:37:57.022-05:00  INFO 96142 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-23T20:38:45.580-05:00  INFO 96142 --- [user-service] [http-nio-8082-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-23T20:38:45.580-05:00  INFO 96142 --- [user-service] [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-08-23T20:38:45.581-05:00  INFO 96142 --- [user-service] [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-08-23T20:38:45.591-05:00  INFO 96142 --- [user-service] [http-nio-8082-exec-2] c.ecom.user.controller.UserController    : Request received for getting user by id: 1
+2026-08-23T20:42:57.021-05:00  INFO 96142 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-23T20:47:57.019-05:00  INFO 96142 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-23T20:52:57.020-05:00  INFO 96142 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-23T20:57:57.119-05:00  INFO 96142 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-23T21:02:57.121-05:00  INFO 96142 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
