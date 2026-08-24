@@ -1,67 +1,74 @@
-2026-08-23T00:35:04.324-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=35m58s318ms).
-2026-08-23T01:11:12.170-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=36m7s845ms).
-2026-08-23T01:11:13.728-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - Re-registering apps/USER-SERVICE
-2026-08-23T01:11:13.729-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082: registering service...
-2026-08-23T01:11:13.733-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - registration status: 204
-2026-08-23T01:47:20.061-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=36m7s892ms).
-2026-08-23T02:15:46.923-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=28m26s862ms).
-2026-08-23T02:15:47.479-05:00  INFO 20766 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-08-23T02:15:48.493-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - Re-registering apps/USER-SERVICE
-2026-08-23T02:15:48.494-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082: registering service...
-2026-08-23T02:15:48.499-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - registration status: 204
-2026-08-23T02:44:52.984-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=29m6s61ms).
-2026-08-23T03:11:56.778-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=27m3s794ms).
-2026-08-23T03:39:05.626-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=27m8s848ms).
-2026-08-23T04:15:09.986-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=36m4s360ms).
-2026-08-23T04:47:06.769-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=31m56s783ms).
-2026-08-23T05:05:16.504-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=18m9s735ms).
-2026-08-23T05:32:24.927-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=27m8s423ms).
-2026-08-23T06:03:41.738-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=31m16s810ms).
-2026-08-23T06:30:47.452-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=27m5s715ms).
-2026-08-23T07:06:52.567-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=36m5s115ms).
-2026-08-23T07:06:52.776-05:00  INFO 20766 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-08-23T07:42:59.277-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=36m6s710ms).
-2026-08-23T08:13:42.863-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m43s586ms).
-2026-08-23T08:49:47.754-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=36m4s891ms).
-2026-08-23T09:23:44.300-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=33m56s546ms).
-2026-08-23T09:57:42.201-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=33m57s901ms).
-2026-08-23T10:30:47.698-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=33m5s497ms).
-2026-08-23T10:57:56.010-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=27m8s312ms).
-2026-08-23T11:33:59.414-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=36m3s404ms).
-2026-08-23T11:58:59.666-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=25m252ms).
-2026-08-23T12:31:58.767-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=32m59s100ms).
-2026-08-23T12:31:58.799-05:00  INFO 20766 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-08-23T12:32:00.133-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - Re-registering apps/USER-SERVICE
-2026-08-23T12:32:00.134-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082: registering service...
-2026-08-23T12:32:00.141-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - registration status: 204
-2026-08-23T12:55:32.611-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=23m33s845ms).
-2026-08-23T13:10:22.880-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=14m50s269ms).
-2026-08-23T13:10:24.278-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - Re-registering apps/USER-SERVICE
-2026-08-23T13:10:24.278-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082: registering service...
-2026-08-23T13:10:24.285-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - registration status: 204
-2026-08-23T13:37:31.389-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=27m8s509ms).
-2026-08-23T14:09:54.215-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=32m22s826ms).
-2026-08-23T14:37:03.312-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=27m9s97ms).
-2026-08-23T15:10:57.919-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=33m54s607ms).
-2026-08-23T15:10:59.362-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - Re-registering apps/USER-SERVICE
-2026-08-23T15:10:59.362-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082: registering service...
-2026-08-23T15:10:59.368-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - registration status: 204
-2026-08-23T15:47:00.374-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=36m2s455ms).
-2026-08-23T16:11:55.640-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=24m55s266ms).
-2026-08-23T16:33:56.813-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=22m1s173ms).
-2026-08-23T17:01:01.717-05:00  INFO 20766 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-08-23T17:01:01.746-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=27m4s933ms).
-2026-08-23T17:01:03.224-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - Re-registering apps/USER-SERVICE
-2026-08-23T17:01:03.225-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082: registering service...
-2026-08-23T17:01:03.232-05:00  INFO 20766 --- [user-service] [DiscoveryClient-HeartbeatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - registration status: 204
-2026-08-23T17:30:55.774-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=29m54s28ms).
-2026-08-23T17:58:04.598-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=27m8s824ms).
-2026-08-23T18:31:59.397-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=33m54s798ms).
-2026-08-23T18:52:57.612-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=20m58s216ms).
-2026-08-23T19:23:58.213-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=31m601ms).
-2026-08-23T19:46:58.665-05:00  WARN 20766 --- [user-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=23m452ms).
-2026-08-23T19:48:58.614-05:00  INFO 20766 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-08-23T19:53:58.622-05:00  INFO 20766 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-08-23T19:58:58.628-05:00  INFO 20766 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-08-23T20:03:58.638-05:00  INFO 20766 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
-2026-08-23T20:08:58.646-05:00  INFO 20766 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-23T20:27:55.037-05:00  INFO 96142 --- [user-service] [main] com.ecom.user.UserApplication            : Starting UserApplication using Java 21.0.10 with PID 96142 (/Users/pavankumarmistry/Developer/ecommerce/microservice/user/target/classes started by pavankumarmistry in /Users/pavankumarmistry/Developer/ecommerce/microservice)
+2026-08-23T20:27:55.038-05:00  INFO 96142 --- [user-service] [main] com.ecom.user.UserApplication            : No active profile set, falling back to 1 default profile: "default"
+2026-08-23T20:27:55.050-05:00  INFO 96142 --- [user-service] [main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8881
+2026-08-23T20:27:55.051-05:00  INFO 96142 --- [user-service] [main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=user-service, profiles=[default], label=null, version=null, state=null
+2026-08-23T20:27:55.354-05:00  INFO 96142 --- [user-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-08-23T20:27:55.396-05:00  INFO 96142 --- [user-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 38 ms. Found 1 JPA repository interface.
+2026-08-23T20:27:55.487-05:00  INFO 96142 --- [user-service] [main] faultConfiguringBeanFactoryPostProcessor : No bean named 'errorChannel' has been explicitly defined. Therefore, a default PublishSubscribeChannel will be created.
+2026-08-23T20:27:55.489-05:00  INFO 96142 --- [user-service] [main] faultConfiguringBeanFactoryPostProcessor : No bean named 'integrationHeaderChannelRegistry' has been explicitly defined. Therefore, a default DefaultHeaderChannelRegistry will be created.
+2026-08-23T20:27:55.502-05:00  INFO 96142 --- [user-service] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=7ea57f98-7956-3310-9ecb-cf840c98f8ca
+2026-08-23T20:27:55.642-05:00  INFO 96142 --- [user-service] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8082 (http)
+2026-08-23T20:27:55.647-05:00  INFO 96142 --- [user-service] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-08-23T20:27:55.647-05:00  INFO 96142 --- [user-service] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
+2026-08-23T20:27:55.671-05:00  INFO 96142 --- [user-service] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 620 ms
+2026-08-23T20:27:55.789-05:00  INFO 96142 --- [user-service] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-08-23T20:27:55.803-05:00  INFO 96142 --- [user-service] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.1.Final
+2026-08-23T20:27:55.905-05:00  INFO 96142 --- [user-service] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-08-23T20:27:55.916-05:00  INFO 96142 --- [user-service] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-08-23T20:27:56.011-05:00  INFO 96142 --- [user-service] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@e00c94e
+2026-08-23T20:27:56.012-05:00  INFO 96142 --- [user-service] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-08-23T20:27:56.027-05:00  WARN 96142 --- [user-service] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-08-23T20:27:56.032-05:00  INFO 96142 --- [user-service] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/users]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 9.6
+	Default catalog/schema: users/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-08-23T20:27:56.306-05:00  INFO 96142 --- [user-service] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-08-23T20:27:56.329-05:00  INFO 96142 --- [user-service] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-08-23T20:27:56.355-05:00  INFO 96142 --- [user-service] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-08-23T20:27:56.677-05:00  WARN 96142 --- [user-service] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-08-23T20:27:56.807-05:00  INFO 96142 --- [user-service] [main] o.s.c.s.m.DirectWithAttributesChannel    : Channel 'user-service.springCloudBusInput' has 1 subscriber(s).
+2026-08-23T20:27:56.955-05:00  INFO 96142 --- [user-service] [main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-08-23T20:27:56.971-05:00  WARN 96142 --- [user-service] [main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-08-23T20:27:56.974-05:00  INFO 96142 --- [user-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-08-23T20:27:57.002-05:00  INFO 96142 --- [user-service] [main] o.s.i.endpoint.EventDrivenConsumer       : Adding {logging-channel-adapter:_org.springframework.integration.errorLogger} as a subscriber to the 'errorChannel' channel
+2026-08-23T20:27:57.002-05:00  INFO 96142 --- [user-service] [main] o.s.i.channel.PublishSubscribeChannel    : Channel 'user-service.errorChannel' has 1 subscriber(s).
+2026-08-23T20:27:57.002-05:00  INFO 96142 --- [user-service] [main] o.s.i.endpoint.EventDrivenConsumer       : started bean '_org.springframework.integration.errorLogger'
+2026-08-23T20:27:57.008-05:00  INFO 96142 --- [user-service] [main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-08-23T20:27:57.015-05:00  INFO 96142 --- [user-service] [main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-08-23T20:27:57.016-05:00  INFO 96142 --- [user-service] [main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-23T20:27:57.019-05:00  INFO 96142 --- [user-service] [main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-08-23T20:27:57.019-05:00  INFO 96142 --- [user-service] [main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-08-23T20:27:57.019-05:00  INFO 96142 --- [user-service] [main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-08-23T20:27:57.019-05:00  INFO 96142 --- [user-service] [main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-08-23T20:27:57.019-05:00  INFO 96142 --- [user-service] [main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-08-23T20:27:57.019-05:00  INFO 96142 --- [user-service] [main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-08-23T20:27:57.019-05:00  INFO 96142 --- [user-service] [main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-08-23T20:27:57.097-05:00  INFO 96142 --- [user-service] [main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-08-23T20:27:57.097-05:00  INFO 96142 --- [user-service] [main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-08-23T20:27:57.098-05:00  INFO 96142 --- [user-service] [main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-08-23T20:27:57.098-05:00  INFO 96142 --- [user-service] [main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1787534877098 with initial instances count: 3
+2026-08-23T20:27:57.100-05:00  INFO 96142 --- [user-service] [main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application USER-SERVICE with eureka with status UP
+2026-08-23T20:27:57.100-05:00  INFO 96142 --- [user-service] [main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1787534877100, current=UP, previous=STARTING]
+2026-08-23T20:27:57.100-05:00  INFO 96142 --- [user-service] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082: registering service...
+2026-08-23T20:27:57.100-05:00  INFO 96142 --- [user-service] [main] o.s.c.s.binder.DefaultBinderFactory      : Creating binder: rabbit
+2026-08-23T20:27:57.100-05:00  INFO 96142 --- [user-service] [main] o.s.c.s.binder.DefaultBinderFactory      : Constructing binder child context for rabbit
+2026-08-23T20:27:57.112-05:00  INFO 96142 --- [user-service] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_USER-SERVICE/192.168.88.85:user-service:8082 - registration status: 204
+2026-08-23T20:27:57.130-05:00  INFO 96142 --- [user-service] [main] o.s.c.s.binder.DefaultBinderFactory      : Caching the binder: rabbit
+2026-08-23T20:27:57.134-05:00  INFO 96142 --- [user-service] [main] c.s.b.r.p.RabbitExchangeQueueProvisioner : declaring queue for inbound: springCloudBus.anonymous.7AzOIDpIREC4uPS0WvcIXw, bound to: springCloudBus
+2026-08-23T20:27:57.135-05:00  INFO 96142 --- [user-service] [main] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [localhost:5672]
+2026-08-23T20:27:57.150-05:00  INFO 96142 --- [user-service] [main] o.s.a.r.c.CachingConnectionFactory       : Created new connection: rabbitConnectionFactory#35069061:0/SimpleConnection@3ae7e1f2 [delegate=amqp://guest@127.0.0.1:5672/, localPort=50183]
+2026-08-23T20:27:57.174-05:00  INFO 96142 --- [user-service] [main] o.s.c.stream.binder.BinderErrorChannel   : Channel 'rabbit-1989578499.springCloudBusInput.errors' has 1 subscriber(s).
+2026-08-23T20:27:57.175-05:00  INFO 96142 --- [user-service] [main] o.s.c.stream.binder.BinderErrorChannel   : Channel 'rabbit-1989578499.springCloudBusInput.errors' has 2 subscriber(s).
+2026-08-23T20:27:57.182-05:00  INFO 96142 --- [user-service] [main] o.s.i.a.i.AmqpInboundChannelAdapter      : started bean 'inbound.springCloudBus.anonymous.7AzOIDpIREC4uPS0WvcIXw'
+2026-08-23T20:27:57.188-05:00  INFO 96142 --- [user-service] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8082 (http) with context path '/'
+2026-08-23T20:27:57.188-05:00  INFO 96142 --- [user-service] [main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8082
+2026-08-23T20:27:57.201-05:00  INFO 96142 --- [user-service] [main] com.ecom.user.UserApplication            : Started UserApplication in 2.531 seconds (process running for 2.733)
+2026-08-23T20:32:57.020-05:00  INFO 96142 --- [user-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
