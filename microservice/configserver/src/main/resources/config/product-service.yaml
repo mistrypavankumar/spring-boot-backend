@@ -41,3 +41,17 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
     register-with-eureka: true
     fetch-registry: true
+
+# Trace logger is shown only when in enable manually, by default it is hidden
+logging:
+  level:
+    root: INFO
+
+  # saving into a file
+  file:
+    name: logs/${spring.application.name}.log
+
+  logback:
+    rollingpolicy:
+      max-file-size: 5MB
+      max-history: 7  # for last 7 days
