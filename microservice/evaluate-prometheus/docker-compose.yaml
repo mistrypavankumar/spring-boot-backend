@@ -86,6 +86,14 @@ services:
     networks:
       - loki
 
+  zipkin:
+    image: openzipkin/zipkin
+    container_name: zipkin_container
+    ports:
+      - "9411:9411"
+    networks:
+      - loki
+
   prometheus:
     image: prom/prometheus:v2.44.0
     container_name: prometheus
