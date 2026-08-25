@@ -1,9 +1,17 @@
 package com.ecom.order.clients;
 
+import io.micrometer.observation.ObservationRegistry;
+import io.micrometer.tracing.Tracer;
+import io.micrometer.tracing.propagation.Propagator;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.micrometer.tracing.autoconfigure.TracingProperties;
 import org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.web.client.RestClient;
+
+import java.util.Objects;
 
 @Configuration
 @RequiredArgsConstructor
@@ -11,8 +19,39 @@ public class RestClientConfig {
 
     private final DeferringLoadBalancerInterceptor loadBalancerInterceptor;
 
+    @Autowired(required = false)
+    private ObservationRegistry observationRegistry;
+
+    @Autowired(required = false)
+    private Tracer tracer;
+
+    @Autowired(required = false)
+    private Propagator propagator;
+
+
     public RestClient.Builder getRestClientBuilder() {
-        return RestClient.builder()
+        RestClient.Builder builder = RestClient.builder()
                 .requestInterceptor(loadBalancerInterceptor);
+
+        if(observationRegistry != null){
+            builder.requestInterceptor(createTracingInterceptor());
+        }
+
+        return builder;
+    }
+
+    private ClientHttpRequestInterceptor createTracingInterceptor() {
+        return (((request, body, execution) -> {
+
+            if(tracer != null && propagator != null && tracer.currentSpan() != null){
+                propagator.inject(Objects.requireNonNull(tracer.currentTraceContext().context()),request.getHeaders(),
+                        (carrier, key, value) -> {
+                            assert carrier != null;
+                            carrier.add(key,value);
+                        });
+            }
+
+            return execution.execute(request, body);
+        }));
     }
 }
