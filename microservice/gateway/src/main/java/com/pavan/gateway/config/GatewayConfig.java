@@ -21,15 +21,15 @@ public class GatewayConfig {
                         .uri("http://localhost:8761"))
                 .route("order-service", r -> r
                         .path("/orders/**", "/cart/**")
-                        .filters(f -> f.rewritePath("/(?<segment>/?.*)", "/api/${segment}"))
+//                        .filters(f -> f.rewritePath("/(?<segment>/?.*)", "/api/${segment}"))
                         .uri("lb://ORDER-SERVICE"))
                 .route("user-service", r -> r
                         .path("/users/**")
-                        .filters(f -> f.rewritePath("/users(?<segment>/?.*)", "/api/users${segment}"))
+//                        .filters(f -> f.rewritePath("/users(?<segment>/?.*)", "/api/users${segment}"))
                         .uri("lb://USER-SERVICE"))
                 .route("product-service", r -> r
                         .path("/products/**")
-                        .filters(f -> f.rewritePath("/products(?<segment>/?.*)", "/api/products${segment}"))
+//                        .filters(f -> f.rewritePath("/products(?<segment>/?.*)", "/api/products${segment}"))
                         .uri("lb://PRODUCT-SERVICE")
                 ).build();
     }
