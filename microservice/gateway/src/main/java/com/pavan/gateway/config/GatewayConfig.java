@@ -20,13 +20,16 @@ public class GatewayConfig {
                         .filters(f -> f.rewritePath("/eureka/main", "/"))
                         .uri("http://localhost:8761"))
                 .route("order-service", r -> r
-                        .path("/api/orders/**", "/api/cart/**")
+                        .path("/orders/**", "/cart/**")
+                        .filters(f -> f.rewritePath("/(?<segment>/?.*)", "/api/${segment}"))
                         .uri("lb://ORDER-SERVICE"))
                 .route("user-service", r -> r
-                        .path("/api/users/**")
+                        .path("/users/**")
+                        .filters(f -> f.rewritePath("/users(?<segment>/?.*)", "/api/users${segment}"))
                         .uri("lb://USER-SERVICE"))
                 .route("product-service", r -> r
-                        .path("/api/products/**")
+                        .path("/products/**")
+                        .filters(f -> f.rewritePath("/products(?<segment>/?.*)", "/api/products${segment}"))
                         .uri("lb://PRODUCT-SERVICE")
                 ).build();
     }
