@@ -8,6 +8,7 @@ import com.ecom.order.dto.cart.ProductResponse;
 import com.ecom.order.dto.cart.UserResponse;
 import com.ecom.order.modal.Cart;
 import com.ecom.order.repository.CartRepository;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,6 +25,7 @@ public class CartServiceImpl implements CartService {
     private final ProductServiceClient productServiceClient;
     private final UserServiceClient userServiceClient;
 
+    @CircuitBreaker(name = "productService")
     @Override
     public boolean addProductToCart(Long userId, CartCreateRequest cartCreateRequest) {
 
