@@ -37,7 +37,7 @@ public class GatewayConfig {
 //                        .filters(f -> f.rewritePath("/products(?<segment>/?.*)", "/api/products${segment}"))
                                 .filters(f -> f.circuitBreaker(config -> config
                                         .setName("ecomBreaker")
-                                        .setFallbackUri("farward:/fallback/products")))
+                                        .setFallbackUri("forward:/fallback/products")))
                         .uri("lb://PRODUCT-SERVICE")
                 ).build();
     }
