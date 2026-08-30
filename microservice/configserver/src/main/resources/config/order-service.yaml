@@ -61,6 +61,12 @@ resilience4j:
         automaticTransitionFromOpenToHalfOpenEnabled: true
         slidingWindowType: count_based
 
+  retry:
+    instances:
+      productService:
+        maxAttempts: 5
+        waitDuration: 500ms
+
 eureka:
   client:
     service-url:

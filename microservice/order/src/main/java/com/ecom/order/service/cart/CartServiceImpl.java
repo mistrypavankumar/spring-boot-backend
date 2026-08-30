@@ -9,6 +9,7 @@ import com.ecom.order.dto.cart.UserResponse;
 import com.ecom.order.modal.Cart;
 import com.ecom.order.repository.CartRepository;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -25,9 +26,14 @@ public class CartServiceImpl implements CartService {
     private final ProductServiceClient productServiceClient;
     private final UserServiceClient userServiceClient;
 
-    @CircuitBreaker(name = "productService", fallbackMethod = "addToCartFallback")
+    int attempt  = 0;
+
+//    @CircuitBreaker(name = "productService", fallbackMethod = "addToCartFallback")
+    @Retry(name = "productService", fallbackMethod = "addToCartFallback")
     @Override
     public boolean addProductToCart(Long userId, CartCreateRequest cartCreateRequest) {
+
+        System.out.println("Attempt " + attempt++);
 
         // validate productId
         ProductResponse product = productServiceClient.getProductById(cartCreateRequest.getProductId());
