@@ -25,7 +25,7 @@ public class CartServiceImpl implements CartService {
     private final ProductServiceClient productServiceClient;
     private final UserServiceClient userServiceClient;
 
-    @CircuitBreaker(name = "productService")
+    @CircuitBreaker(name = "productService", fallbackMethod = "addToCartFallback")
     @Override
     public boolean addProductToCart(Long userId, CartCreateRequest cartCreateRequest) {
 
@@ -67,6 +67,13 @@ public class CartServiceImpl implements CartService {
         }
 
         return true;
+    }
+
+    public boolean addToCartFallback(Long userId, CartCreateRequest cartCreateRequest, Exception exception){
+
+        exception.printStackTrace();
+        System.out.println("FALLBACK CALLED");
+        return false;
     }
 
     @Override

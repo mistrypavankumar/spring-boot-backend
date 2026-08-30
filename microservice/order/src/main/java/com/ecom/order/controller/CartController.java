@@ -20,7 +20,7 @@ public class CartController {
     @PostMapping
     public ResponseEntity<String> addToCart(@RequestHeader("X-User-ID") Long userId, @RequestBody CartCreateRequest cartCreateRequest){
         if(!cartService.addProductToCart(userId, cartCreateRequest)){
-            return ResponseEntity.badRequest().body("Product Out of Stock or User not found or Product not found");
+            return ResponseEntity.badRequest().body("Not able to complete this request");
         };
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
