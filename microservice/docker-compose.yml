@@ -64,6 +64,15 @@ services:
     networks:
       - backend
 
+  redis:
+    image: redis
+    container_name: redis_container
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - backend
+
 networks:
   backend:
     driver: bridge
