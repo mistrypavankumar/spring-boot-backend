@@ -1,5 +1,6 @@
 package com.pavan.producer.controller;
 
+import com.pavan.producer.RiderLocation;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.web.bind.annotation.*;
 
@@ -7,15 +8,17 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api")
 public class KafkaProducerController {
 
-    private final KafkaTemplate<String, String> kafkaTemplate;
+    private final KafkaTemplate<String, RiderLocation> kafkaTemplate;
 
-    public KafkaProducerController(KafkaTemplate<String, String> kafkaTemplate) {
+    public KafkaProducerController(KafkaTemplate<String, RiderLocation> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
     };
 
     @PostMapping("/send")
     public String sendMessage(@RequestParam String message){
-        kafkaTemplate.send("my-topic", message);
-        return "Message sent to topic: " + message;
+        RiderLocation location = new RiderLocation("rider1234", 25.33, 23.44);
+
+        kafkaTemplate.send("my-topic-new", location);
+        return "Message sent to topic: " + location.getRiderId();
     }
 }
