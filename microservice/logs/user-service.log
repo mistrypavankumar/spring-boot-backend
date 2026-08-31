@@ -3533,3 +3533,4 @@ java.lang.RuntimeException: User Not found
 2026-08-30T18:51:27.143-05:00  INFO 36067 --- [user-service] [http-nio-8082-exec-1] [                                                 ] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
 2026-08-30T18:51:27.160-05:00  INFO 36067 --- [user-service] [http-nio-8082-exec-1] [6a94c1feeacd5f81fd18ff61dfae6291-c6b078bd89b207de] c.ecom.user.controller.UserController    : Request received for getting user by id: 1
 2026-08-30T18:55:27.654-05:00  INFO 36067 --- [user-service] [AsyncResolver-bootstrap-executor-%d] [                                                 ] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-30T19:00:27.660-05:00  INFO 36067 --- [user-service] [AsyncResolver-bootstrap-executor-%d] [                                                 ] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
