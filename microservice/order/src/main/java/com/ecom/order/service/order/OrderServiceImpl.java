@@ -1,5 +1,6 @@
 package com.ecom.order.service.order;
 
+import com.ecom.order.dto.order.OrderCreatedEvent;
 import com.ecom.order.dto.order.OrderItemDTO;
 import com.ecom.order.dto.order.OrderResponse;
 import com.ecom.order.modal.*;
@@ -8,6 +9,7 @@ import com.ecom.order.repository.OrderRepository;
 import com.ecom.order.service.cart.CartService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.aspectj.weaver.ast.Or;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -62,9 +64,19 @@ public class OrderServiceImpl implements OrderService {
         // clear cart
         cartService.clearCart(userId);
 
+        // publish order created event
+        OrderCreatedEvent orderCreatedEvent = OrderCreatedEvent.builder()
+                .orderId(savedOrder.getId())
+                .userId(savedOrder.getUserId())
+                .totalAmount(savedOrder.getTotalAmount())
+                .orderStatus(savedOrder.getStatus())
+                .createdAt(savedOrder.getCreatedAt())
+                .orderItems(mapToOrderItemDTOs(savedOrder.getItems()))
+                .build();
+
         //send notification using rabbitmq template
         rabbitTemplate.convertAndSend(exchangeName, routingKey,
-                Map.of("orderId", savedOrder.getId(), "status", "CREATED"));
+                orderCreatedEvent);
 
         return Optional.of(mapToOrderResponse(savedOrder));
     }
@@ -73,9 +85,7 @@ public class OrderServiceImpl implements OrderService {
         return OrderResponse.builder()
                 .id(savedOrder.getId())
                 .totalAmount(savedOrder.getTotalAmount())
-                .orderItems(savedOrder.getItems().stream()
-                        .map(this::mapToOrderItemDTO)
-                        .collect(Collectors.toList()))
+                .orderItems(mapToOrderItemDTOs(savedOrder.getItems()))
                 .status(savedOrder.getStatus())
                 .createdAt(savedOrder.getCreatedAt())
                 .updatedAt(savedOrder.getUpdatedAt())
@@ -90,6 +100,12 @@ public class OrderServiceImpl implements OrderService {
                 .quantity(orderItem.getQuantity())
                 .subTotal(orderItem.getPrice().multiply(BigDecimal.valueOf(orderItem.getQuantity())))
                 .build();
+    }
+
+    private List<OrderItemDTO> mapToOrderItemDTOs(List<OrderItem> orderItems) {
+        return orderItems.stream()
+                .map(this::mapToOrderItemDTO)
+                .collect(Collectors.toList());
     }
 
     private List<OrderItem> orderItems(List<Cart> cartList, Order order) {
