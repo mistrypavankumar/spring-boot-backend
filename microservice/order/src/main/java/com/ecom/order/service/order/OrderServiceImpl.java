@@ -8,10 +8,13 @@ import com.ecom.order.repository.OrderRepository;
 import com.ecom.order.service.cart.CartService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -21,6 +24,13 @@ public class OrderServiceImpl implements OrderService {
     private final CartRepository cartRepository;
     private final OrderRepository orderRepository;
     private final CartService cartService;
+    private final RabbitTemplate rabbitTemplate;
+
+    @Value("${rabbitmq.exchange.name}")
+    private String exchangeName;
+
+    @Value("${rabbitmq.routing.key}")
+    private String routingKey;
 
     @Transactional
     @Override
@@ -51,6 +61,10 @@ public class OrderServiceImpl implements OrderService {
 
         // clear cart
         cartService.clearCart(userId);
+
+        //send notification using rabbitmq template
+        rabbitTemplate.convertAndSend(exchangeName, routingKey,
+                Map.of("orderId", savedOrder.getId(), "status", "CREATED"));
 
         return Optional.of(mapToOrderResponse(savedOrder));
     }
