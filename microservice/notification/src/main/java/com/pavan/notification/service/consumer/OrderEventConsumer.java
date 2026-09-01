@@ -1,13 +1,10 @@
 package com.pavan.notification.service.consumer;
 
 import com.pavan.notification.dto.order.OrderCreatedEvent;
-import com.pavan.notification.dto.order.OrderStatus;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
 
-import java.util.Map;
 import java.util.function.Consumer;
 
 @Service

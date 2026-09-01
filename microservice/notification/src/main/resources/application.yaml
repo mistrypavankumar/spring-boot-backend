@@ -13,19 +13,23 @@ spring:
           group: notification-group
           content-type: application/json
 
-  rabbitmq:
-    host: localhost
-    port: 5672
-    username: guest
-    password: guest
+      kafka:
+        binder:
+          broker: localhost:9092
+
+#  rabbitmq:
+#    host: localhost
+#    port: 5672
+#    username: guest
+#    password: guest
 
 server:
   port: 8089
 
-rabbitmq:
-  exchange:
-    name: order.exchange
-  queue:
-    name: order.queue
-  routing:
-    key: order.tracking
+#rabbitmq:
+#  exchange:
+#    name: order.exchange
+#  queue:
+#    name: order.queue
+#  routing:
+#    key: order.tracking
