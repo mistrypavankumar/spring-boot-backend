@@ -10,7 +10,8 @@ spring:
 
       properties:
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
-        spring.json.trusted.packages: "com.pavan.consumer"
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: com.pavan.consumer.RiderLocation
         spring.json.type.mapping: riderLocation:com.pavan.consumer.RiderLocation
 
 server:
