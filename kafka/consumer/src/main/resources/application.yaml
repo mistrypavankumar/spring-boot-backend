@@ -4,17 +4,18 @@ spring:
 
   cloud:
     function:
-      definition: processRiderLocation
+      definition: processRiderLocation;processRiderStatus
     stream:
       function:
-        definition: processRiderLocation
+        definition: processRiderLocation;processRiderStatus
       bindings:
         processRiderLocation-in-0:
           destination: my-topic-new
+        processRiderStatus-in-0:
+          destination: rider-status
       kafka:
         binder:
           brokers: localhost:9092
-
 #  kafka:
 #    consumer:
 #      bootstrap-servers: localhost:9092

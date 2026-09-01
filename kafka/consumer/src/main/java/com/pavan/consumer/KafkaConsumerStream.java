@@ -13,4 +13,11 @@ public class KafkaConsumerStream {
             System.out.println("Processing rider location: " + location + " - " + location.getRiderId() + " - " + location.getLatitude());
         };
     }
+
+    @Bean
+    public Consumer<String> processRiderStatus(){
+        return status -> {
+            System.out.println("Processing rider status: " + status);
+        };
+    }
 }

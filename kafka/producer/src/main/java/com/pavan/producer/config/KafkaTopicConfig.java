@@ -11,4 +11,9 @@ public class KafkaTopicConfig {
     public NewTopic myTopic() {
         return new NewTopic("my-topic-new", 3, (short) 1);
     }
+
+    @Bean
+    public NewTopic riderStatusTopic() {
+        return new NewTopic("rider-status", 3, (short) 1);
+    }
 }
