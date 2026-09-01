@@ -2,19 +2,38 @@ spring:
   application:
     name: producer
 
+#  cloud:
+#    function:
+#      definition: uppercase
+#    function.web.path: /uppercase
+#
+#  kafka:
+#    producer:
+#      bootstrap-servers: localhost:9092
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+#
+#      properties:
+#        spring.json.type.mapping: riderLocation:com.pavan.producer.RiderLocation
+
+
   cloud:
     function:
-      definition: uppercase
-    function.web.path: /uppercase
+      definition: riderLocationSupplier
+    stream:
+      function:
+        definition: riderLocationSupplier
+      bindings:
+        riderLocationSupplier-out-0:
+          destination: my-topic-new
+          content-type: application/json
+      poller:
+        fixed-delay: 5000
 
-  kafka:
-    producer:
-      bootstrap-servers: localhost:9092
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
-
-      properties:
-        spring.json.type.mapping: riderLocation:com.pavan.producer.RiderLocation
+      # only below config and dependency need to change if wanted to use rabbitmq instead of kafka or anything else
+      kafka:
+        binders:
+          brokers: localhost:9092
 
 server:
   port: 8091
