@@ -1243,3 +1243,4 @@ java.lang.RuntimeException: User Not found
 2026-09-01T09:00:05.111-05:00  INFO 5015 --- [user-service] [http-nio-8082-exec-4] [6a96da640afe0c363938d3c25d897fe8-17cde3130518aa4f] c.ecom.user.controller.UserController    : Request received for getting user by id: 1
 2026-09-01T09:00:19.164-05:00  INFO 5015 --- [user-service] [AsyncResolver-bootstrap-executor-%d] [                                                 ] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
 2026-09-01T09:00:34.227-05:00  INFO 5015 --- [user-service] [http-nio-8082-exec-5] [6a96da82cb77c26e1e531453b9394779-22a82004ed878b37] c.ecom.user.controller.UserController    : Request received for getting user by id: 1
+2026-09-01T09:03:30.850-05:00  INFO 5015 --- [user-service] [http-nio-8082-exec-6] [6a96db323e6d179d871bd9669ba8be29-e8542448f6f7d614] c.ecom.user.controller.UserController    : Request received for getting user by id: 1

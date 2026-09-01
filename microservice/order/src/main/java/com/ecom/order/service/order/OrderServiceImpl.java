@@ -28,6 +28,7 @@ public class OrderServiceImpl implements OrderService {
     private final OrderRepository orderRepository;
     private final CartService cartService;
 
+    // Stream Bridge is use when we need event driven stream: which works when user trigger event
     private final StreamBridge streamBridge;
 
     @Transactional
