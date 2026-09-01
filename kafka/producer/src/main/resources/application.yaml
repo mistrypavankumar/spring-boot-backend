@@ -19,14 +19,17 @@ spring:
 
   cloud:
     function:
-      definition: riderLocationSupplier
+      definition: riderLocationSupplier;sendRiderStatus
     stream:
       function:
-        definition: riderLocationSupplier
+        definition: riderLocationSupplier;sendRiderStatus
       bindings:
         riderLocationSupplier-out-0:
           destination: my-topic-new
           content-type: application/json
+        sendRiderStatus-out-0:
+          destination: my-topic-new
+          content-type: text/plain
       poller:
         fixed-delay: 5000
 
