@@ -11,8 +11,10 @@ spring:
       bindings:
         processRiderLocation-in-0:
           destination: my-topic-new
+          group: rider-location-grp
         processRiderStatus-in-0:
           destination: rider-status
+          group: rider-status-grp
       kafka:
         binder:
           brokers: localhost:9092
