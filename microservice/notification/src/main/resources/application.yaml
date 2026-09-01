@@ -2,6 +2,17 @@ spring:
   application:
     name: notification-service
 
+  cloud:
+    function:
+      definition: orderCreated
+    stream:
+      definition: orderCreated
+      bindings:
+        orderCreated-in-0:
+          destination: order.exchange
+          group: notification-group
+          content-type: application/json
+
   rabbitmq:
     host: localhost
     port: 5672
