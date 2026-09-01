@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.aspectj.weaver.ast.Or;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -26,13 +27,8 @@ public class OrderServiceImpl implements OrderService {
     private final CartRepository cartRepository;
     private final OrderRepository orderRepository;
     private final CartService cartService;
-    private final RabbitTemplate rabbitTemplate;
 
-    @Value("${rabbitmq.exchange.name}")
-    private String exchangeName;
-
-    @Value("${rabbitmq.routing.key}")
-    private String routingKey;
+    private final StreamBridge streamBridge;
 
     @Transactional
     @Override
@@ -74,9 +70,8 @@ public class OrderServiceImpl implements OrderService {
                 .orderItems(mapToOrderItemDTOs(savedOrder.getItems()))
                 .build();
 
-        //send notification using rabbitmq template
-        rabbitTemplate.convertAndSend(exchangeName, routingKey,
-                orderCreatedEvent);
+        //send notification using stream
+        streamBridge.send("createOrder-out-0", orderCreatedEvent);
 
         return Optional.of(mapToOrderResponse(savedOrder));
     }
