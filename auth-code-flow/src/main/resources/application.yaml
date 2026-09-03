@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: auth-code-flow
+
+  security:
+    oauth2:
+      client:
+        registration:
+          oauth2-authorization-code-flow:
+            client-id: oauth2-authorization-code-flow
+            client-secret:
+            scope:
+            authorization-grant-type:
+            issuer-url:
+            redirect-uri:
