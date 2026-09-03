@@ -8,8 +8,16 @@ spring:
         registration:
           oauth2-authorization-code-flow:
             client-id: oauth2-authorization-code-flow
-            client-secret:
-            scope:
-            authorization-grant-type:
-            issuer-url:
-            redirect-uri:
+            client-secret: VG6rsbZjNQCBKVr1lIE6LbmnMchsQdGabE8PzqIfYLYrwbxB9q7rDXxoN86YHC5YFKfFkKggHWnDjJyOZSkOlj
+            scope: openid,profile,roles,email
+            authorization-grant-type: authorization_code
+            redirect-uri: http://localhost:8080/login/oauth2/code/oauth2-authorization-code-flow
+        provider:
+          oauth2-authorization-code-flow:
+            issuer-uri: http://localhost:8899/realms/oauth2-demo
+
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web.client: DEBUG
