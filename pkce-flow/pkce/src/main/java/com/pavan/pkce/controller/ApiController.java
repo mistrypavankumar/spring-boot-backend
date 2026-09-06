@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class ApiController {
 
     @GetMapping("/api/home")
-    @OAuth
     public String home(@AuthenticationPrincipal Jwt jwt){
         String username = jwt.getClaim("preferred_username");
         return "Hello World!" + username;

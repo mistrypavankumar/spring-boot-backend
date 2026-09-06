@@ -12,20 +12,23 @@ const App = () => {
     }
   }, [token]);
 
-  const fetchHome = () => {
+  const fetchHome = async () => {
     const url = "http://localhost:8080/api/home";
-    fetch(url, {
+    const response = await fetch(url, {
+      method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,
         "Content-Type": "text/plain; charset=utf-8"
       }
-    })
-    .then(response => response.json())
-    .then(data => {
+    });
+
+    if(response.ok) {
+      const data = await response.text();
       console.log("Home data:", data);
-      setMessage(data.message || "");
-    })
-    .catch(error => console.error("Error fetching home data:", error));
+      setMessage(data || "");
+    } else {
+      console.error("Error fetching home data:", response.statusText);
+    }
   }
 
   return (
