@@ -34,9 +34,9 @@ public class SecurityConfig {
         return http
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(exchange -> exchange
-                        .pathMatchers("/api/products/**").hasRole("PRODUCT")
-                        .pathMatchers("/api/orders/**").hasRole("ORDER")
-                        .pathMatchers("/api/users/**").hasRole("USER")
+//                        .pathMatchers("/api/products/**").hasRole("PRODUCT")
+//                        .pathMatchers("/api/orders/**").hasRole("ORDER")
+//                        .pathMatchers("/api/users/**").hasRole("USER")
                         .anyExchange().authenticated())  // any request must provide authentication
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt

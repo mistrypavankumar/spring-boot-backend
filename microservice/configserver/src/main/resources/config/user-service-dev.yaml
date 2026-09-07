@@ -18,3 +18,15 @@ spring:
 
 server:
   port: 8082
+
+keyclock:
+  admin:
+    username: user
+    password: test
+    realm: oauth2-pkce
+    client-id: admin-cli
+
+    server:
+      token-url: http://localhost:8899/realms/ecom-app/protocol/openid-connect/token
+      user-create-url: http://localhost:8899/admin/realms/ecom-app/users
+

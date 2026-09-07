@@ -16,6 +16,8 @@ import java.time.LocalDateTime;
 public class UserResponse {
     private Long id;
     private String firstName;
+    private String keyClockId;
+    private String username;
     private String lastName;
     private String email;
     private String phoneNumber;

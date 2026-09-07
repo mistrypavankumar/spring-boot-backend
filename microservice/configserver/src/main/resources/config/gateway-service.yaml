@@ -47,7 +47,6 @@ server:
 keyclock:
   clientId: oauth2-pkce
 
-
 #logging:
 #  level:
 #    root: info

@@ -8,6 +8,7 @@ import com.ecom.user.mapper.NotNullMapper;
 import com.ecom.user.model.Address;
 import com.ecom.user.model.User;
 import com.ecom.user.repository.UserRepository;
+import com.ecom.user.service.keyclock.KeyClockAdminService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final KeyClockAdminService keyClockAdminService;
 
     @Override
     public List<UserResponse> getAllUsers() {
@@ -38,6 +40,8 @@ public class UserServiceImpl implements UserService {
         return UserResponse.builder()
                 .id(user.getId())
                 .email(user.getEmail())
+                .username(user.getUsername())
+                .keyClockId(user.getKeyClockId())
                 .role(user.getRole())
                 .address(mapToAddressDTO(user.getAddress()))
                 .firstName(user.getFirstName())
@@ -66,10 +70,15 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse createUser(UserRequest userRequest) {
+        String token = keyClockAdminService.getAdminAccessToken();
+        String keyClockId = keyClockAdminService.createUser(token, userRequest);
+
         Address address = mapToAddress(userRequest.getAddress());
 
         User user = User.builder()
+                .keyClockId(keyClockId)
                 .firstName(userRequest.getFirstName())
+                .username(userRequest.getUsername())
                 .lastName(userRequest.getLastName())
                 .email(userRequest.getEmail())
                 .phoneNumber(userRequest.getPhoneNumber())
