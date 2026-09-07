@@ -30,10 +30,12 @@ keyclock:
   admin:
     username: user
     password: test
-    realm: oauth2-pkce
-    client-id: admin-cli
+    realm: ecom-app
+    client-id: oauth2-pkce
+    client-uid: 87c70156-1826-43d7-ab66-1a24e477dc01
 
     server:
+      url: http://localhost:8899
       token-url: http://localhost:8899/realms/ecom-app/protocol/openid-connect/token
       user-create-url: http://localhost:8899/admin/realms/ecom-app/users
 

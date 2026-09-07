@@ -85,6 +85,13 @@ public class UserServiceImpl implements UserService {
                 .address(address)
                 .build();
 
+/*
+*     1. Open ecom-app → Users → user — the account configured in keyclock.admin.username.
+      2. Go to Role mapping → Assign role → Filter by clients.
+      3. Assign realm-management → view-clients.
+      4. Ensure realm-management → manage-users is also assigned.
+* */
+        keyClockAdminService.assignRealmRoleToUser(user.getUsername(), "USER", keyClockId);
         User savedUser = userRepository.save(user);
         return mapToUserResponse(savedUser);
     }

@@ -18,6 +18,8 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class KeyClockAdminServiceImpl implements KeyClockAdminService {
 
+    @Value("${keyclock.admin.server.url}")
+    private String keyClockServerUrl;
 
     @Value("${keyclock.admin.username}")
     private String adminUsername;
@@ -36,6 +38,10 @@ public class KeyClockAdminServiceImpl implements KeyClockAdminService {
 
     @Value("${keyclock.admin.client-id}")
     private String clientId;
+
+    @Value("${keyclock.admin.client-uid}")
+    private String clientUID;
+
 
 
     private final RestTemplate restTemplate = new RestTemplate();
@@ -99,5 +105,45 @@ public class KeyClockAdminServiceImpl implements KeyClockAdminService {
 
         String path = location.getPath();
         return path.substring(path.lastIndexOf("/") + 1);
+    }
+
+
+    private Map<String, Object> getRealmRoleRepresentation(String token, String roleName){
+        HttpHeaders headers = new HttpHeaders();
+        headers.setBearerAuth(token);
+
+        HttpEntity<Void> entity = new HttpEntity<>(headers);
+        String url = keyClockServerUrl + "/admin/realms/" +
+                realm + "/clients/" + clientUID + "/roles/" + roleName;
+
+        ResponseEntity<Map> response = restTemplate.exchange(url, HttpMethod.GET, entity, Map.class);
+
+        return response.getBody();
+    }
+
+    public void assignRealmRoleToUser(String username, String roleName, String userId){
+        String token = getAdminAccessToken();
+        Map<String, Object> realmRoleRepresentation = getRealmRoleRepresentation(token, roleName);
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setBearerAuth(token);
+
+        HttpEntity<List<Map<String, Object>>> entity =
+                new HttpEntity<>(List.of(realmRoleRepresentation), headers);
+
+        String url = keyClockServerUrl + "/admin/realms/" + realm +
+                "/users/" + userId + "/role-mappings/clients/" + clientUID;
+
+        ResponseEntity<Void> response = restTemplate.postForEntity(
+                url,
+                entity,
+                Void.class
+        );
+
+        if(!response.getStatusCode().is2xxSuccessful()) {
+            throw new RuntimeException("Failed to assign role " + roleName +
+                    " to user: " + username + " Http: " + response.getBody());
+        }
     }
 }
