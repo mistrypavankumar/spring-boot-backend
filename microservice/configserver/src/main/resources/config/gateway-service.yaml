@@ -1,4 +1,10 @@
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8899/realms/ecom-app
+
 #  cloud:
 #    gateway:
 #      server:
@@ -37,6 +43,9 @@ spring:
 
 server:
   port: 8080
+
+keyclock:
+  clientId: oauth2-pkce
 
 
 #logging:
