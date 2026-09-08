@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-for service in configserver eureka user order product gateway; do
+for service in configserver eureka user order product gateway notification; do
   echo "==> building ${service}"
   ( cd "${service}" && ./mvnw clean package -DskipTests )
 done

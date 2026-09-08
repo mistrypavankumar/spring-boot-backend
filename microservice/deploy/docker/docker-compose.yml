@@ -1,3 +1,5 @@
+name: microservice
+
 services:
   postgres:
     container_name: postgres
@@ -81,10 +83,7 @@ services:
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
-      # Pin the frontchannel hostname so the `iss` claim is always
-      # http://localhost:8899/... no matter who requests the token.
       KC_HOSTNAME: http://localhost:8899
-      # ...while still letting containers talk to it at keyclock:8080.
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
     volumes:
       - keyclock:/opt/keycloak/data
@@ -218,6 +217,40 @@ services:
         condition: service_started
     ports:
       - "8084:8084"
+    networks:
+      - backend
+
+  product-service:
+    build: ../../product
+    container_name: product-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      configserver:
+        condition: service_healthy
+      eureka:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
+      postgres:
+        condition: service_started
+    ports:
+      - "8083:8083"
+    networks:
+      - backend
+
+  notification:
+    build: ../../notification
+    container_name: notification
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      kafka:
+        condition: service_started
+    ports:
+      - "8089:8089"
+    networks:
+      - backend
 
 
 networks:

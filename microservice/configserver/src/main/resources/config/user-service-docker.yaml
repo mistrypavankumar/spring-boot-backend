@@ -32,7 +32,7 @@ keyclock:
     password: test
     realm: ecom-app
     client-id: oauth2-pkce
-    client-uid: 7126be95-c1f1-4b87-ae8a-516d59cc03af
+    client-uid: 2c9d4647-0027-4cf3-9bec-ce9e7669ecd1
 
     server:
       url: http://keyclock:8080
