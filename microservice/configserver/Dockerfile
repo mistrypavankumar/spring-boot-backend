@@ -1,4 +1,4 @@
-FROM eclipse-temurin:23-jdk-ubi9-minimal
+FROM eclipse-temurin:21
 WORKDIR /app
 COPY target/*.jar app.jar
 EXPOSE 8881
