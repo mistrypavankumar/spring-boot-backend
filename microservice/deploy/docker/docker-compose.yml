@@ -127,7 +127,7 @@ services:
       - backend
 
   configserver:
-    build: ./configserver
+    build: ../../configserver
     container_name: configserver
     ports:
       - "8881:8881"
@@ -139,7 +139,7 @@ services:
       - SPRING_RABBITMQ_PASSWORD=${RABBITMQ_PASSWORD:-guest}
       - SPRING_RABBITMQ_VIRTUAL_HOST=${RABBITMQ_VHOST:-/}
     volumes:
-      - ./configserver/src/main/resources/config:/config
+      - ./../../configserver/src/main/resources/config:/config
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://localhost:8881/actuator/health"]
       interval: 10s
@@ -150,7 +150,7 @@ services:
       - backend
 
   eureka:
-    build: ./eureka
+    build: ../../eureka
     container_name: eureka
     ports:
       - "8761:8761"
@@ -163,7 +163,7 @@ services:
       - backend
 
   user-service:
-    build: ./user
+    build: ../../user
     container_name: user-service
     environment:
       - SPRING_PROFILES_ACTIVE=docker
@@ -184,7 +184,7 @@ services:
       - backend
 
   gateway-service:
-    build: ./gateway
+    build: ../../gateway
     container_name: gateway-service
     environment:
       - SPRING_PROFILES_ACTIVE=docker
@@ -202,6 +202,22 @@ services:
     networks:
       - backend
 
+  order-service:
+    build: ../../order
+    container_name: order-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      configserver:
+        condition: service_healthy
+      eureka:
+        condition: service_healthy
+      mysql:
+        condition: service_started
+      kafka:
+        condition: service_started
+    ports:
+      - "8084:8084"
 
 
 networks:
