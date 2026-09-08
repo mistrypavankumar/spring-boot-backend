@@ -1,0 +1,61 @@
+spring:
+
+#  h2:
+#    console:
+#      enabled: true
+
+  rabbitmq:
+    host: rabbitmq
+    port: 5672
+    username: guest
+    password: guest
+
+  datasource:
+#    url: jdbc:h2:mem:test2
+    url: jdbc:postgresql://ep-wandering-wave-axolj2ms.c-4.us-east-2.aws.neon.tech/neondb?sslmode=require
+    username: neondb_owner
+    password: npg_Hko8vFidG4pW
+
+  jpa:
+    database: POSTGRESQL
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    format_sql: true
+    hibernate:
+      ddl-auto: update
+
+
+server:
+  port: 8083
+
+management:
+  endpoints:
+    web:
+      exposure:
+#        include: refresh,busrefresh,prometheus
+        include: "*"
+
+  tracing:
+    sampling:
+      probability: 1.0
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+# Trace logger is shown only when in enable manually, by default it is hidden
+logging:
+  level:
+    root: INFO
+
+  # saving into a file
+  file:
+    name: logs/${spring.application.name}.log
+
+  logback:
+    rollingpolicy:
+      max-file-size: 5MB
+      max-history: 7  # for last 7 days

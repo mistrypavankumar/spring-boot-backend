@@ -1,0 +1,73 @@
+spring:
+#  h2:
+#    console:
+#      enabled: true
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+  datasource:
+    url: jdbc:mysql://mysql:3306/users
+    username: root
+    password: root@123
+
+  jpa:
+    database: MYSQL
+    database-platform: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+    format_sql: true
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8082
+
+
+keyclock:
+  admin:
+    username: user
+    password: test
+    realm: ecom-app
+    client-id: oauth2-pkce
+    client-uid: 83709448-b494-4847-954e-ecd8a5ba5302
+
+    server:
+      url: http://keyclock:8080
+      token-url: http://keyclock:8080/realms/ecom-app/protocol/openid-connect/token
+      user-create-url: http://keyclock:8080/admin/realms/ecom-app/users
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+#        include: refresh,busrefresh,prometheus
+        include: "*"
+
+  tracing:
+    sampling:
+      probability: 1.0
+
+
+eureka:
+  client:
+    serverUrl: http://eureka:8671/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+# Trace logger is shown only when in enable manually, by default it is hidden
+logging:
+  level:
+    root: INFO
+
+  # saving into a file
+  file:
+    name: logs/${spring.application.name}.log
+
+  logback:
+    rollingpolicy:
+      max-file-size: 5MB
+      max-history: 7  # for last 7 days

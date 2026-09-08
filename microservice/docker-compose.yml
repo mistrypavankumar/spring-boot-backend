@@ -1,6 +1,6 @@
 services:
   postgres:
-    container_name: postgres_container
+    container_name: postgres
     image: postgres:14
     environment:
       POSTGRES_USER: postgres
@@ -15,7 +15,7 @@ services:
     restart: unless-stopped
 
   mysql:
-    container_name: mysql_container
+    container_name: mysql
     image: mysql
     restart: unless-stopped
     environment:
@@ -29,7 +29,7 @@ services:
       - backend
 
   pgadmin:
-    container_name: pgadmin_container
+    container_name: pgadmin
     image: dpage/pgadmin4
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-pgadmin4@pgadmin.org}
@@ -44,7 +44,7 @@ services:
     restart: unless-stopped
 
   rabbitmq:
-    container_name: rabbitmq_container
+    container_name: rabbitmq
     image: rabbitmq:4-management
     environment:
       RABBITMQ_DEFAULT_USER: guest
@@ -58,7 +58,7 @@ services:
 
   zipkin:
     image: openzipkin/zipkin
-    container_name: zipkin_container
+    container_name: zipkin
     ports:
       - "9411:9411"
     networks:
@@ -66,7 +66,7 @@ services:
 
   redis:
     image: redis
-    container_name: redis_container
+    container_name: redis
     restart: unless-stopped
     ports:
       - "6379:6379"
@@ -75,7 +75,7 @@ services:
 
   keyclock:
     image: quay.io/keycloak/keycloak:26.7.3
-    container_name: keyclock_container
+    container_name: keyclock
     ports:
       - "8899:8080"
     environment:
@@ -89,7 +89,7 @@ services:
 
   zookeeper:
     image: confluentinc/cp-zookeeper:7.5.0
-    container_name: zookeeper_container
+    container_name: zookeeper
     restart: unless-stopped
     ports:
       - "2181:2181"
@@ -101,7 +101,7 @@ services:
 
   kafka:
     image: confluentinc/cp-kafka:7.5.0
-    container_name: kafka_container
+    container_name: kafka
     restart: unless-stopped
     depends_on:
       - zookeeper
@@ -117,6 +117,23 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+    networks:
+      - backend
+
+  configserver:
+    build: ./configserver
+    container_name: configserver
+    ports:
+      - "8881:8881"
+    environment:
+      - SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS=/config
+      - RABBITMQ_HOST=${RABBITMQ_HOST}
+      - RABBITMQ_PORT=${RABBITMQ_PORT}
+      - RABBITMQ_USERNAME=${RABBITMQ_USERNAME}
+      - RABBITMQ_PASSWORD=${RABBITMQ_PASSWORD}
+      - RABBITMQ_VHOST=${RABBITMQ_VHOST}
+    volumes:
+      - ./configserver/src/main/resources/config:/config
     networks:
       - backend
 
