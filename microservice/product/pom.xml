@@ -99,6 +99,12 @@
 			<artifactId>spring-cloud-starter-config</artifactId>
 		</dependency>
 
+		<!-- required for spring.cloud.config.retry to take effect -->
+		<dependency>
+			<groupId>org.springframework.retry</groupId>
+			<artifactId>spring-retry</artifactId>
+		</dependency>
+
 	</dependencies>
 
 	<dependencyManagement>
@@ -120,7 +126,7 @@
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
 					<image>
-						<name>ecom/product</name>
+						<name>ecom/product-service</name>
 					</image>
 				</configuration>
 			</plugin>
