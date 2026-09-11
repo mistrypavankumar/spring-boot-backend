@@ -72,6 +72,19 @@
 					</image>
 				</configuration>
 			</plugin>
+
+
+<!--			https://github.com/GoogleContainerTools/jib/compare/v3.5.2-maven...v3.5.4-gradle-->
+			<plugin>
+				<groupId>com.google.cloud.tools</groupId>
+				<artifactId>jib-maven-plugin</artifactId>
+				<version>3.5.2</version>
+				<configuration>
+					<to>
+						<image>m0114sipavan/configserver</image>
+					</to>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 
