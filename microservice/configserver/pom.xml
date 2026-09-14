@@ -80,9 +80,20 @@
 				<artifactId>jib-maven-plugin</artifactId>
 				<version>3.5.2</version>
 				<configuration>
+					<from>
+						<image>gcr.io/distroless/java21</image>
+					</from>
 					<to>
 						<image>m0114sipavan/configserver</image>
 					</to>
+<!--					<auth>-->
+<!--						<username>${env.DOCKER_USERNAME}</username>-->
+<!--						<password>${env.DOCKER_PASSWORD}</password>-->
+<!--					</auth>-->
+
+<!--					we can also use web based login by running command
+						// docker login
+	-->
 				</configuration>
 			</plugin>
 		</plugins>
